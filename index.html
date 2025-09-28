@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clinix Sphere — Prescription</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+/>
+  <style>
+    body { background: #f8f9fc; font-family: 'Inter', sans-serif; }
+    .sidebar { background:#2d5be3; color:#fff; min-height:100vh; border-top-right-radius:16px; border-bottom-right-radius:16px; }
+    .sidebar h4 { padding:20px; font-weight:700; }
+    .nav-link { color:#fff; padding:12px 20px; display:flex; align-items:center; gap:8px; }
+    .nav-link:hover, .nav-link.active { background:rgba(255,255,255,0.15); border-radius:8px; }
+    .main { padding:24px; }
+    .card { border:none; border-radius:12px; box-shadow:0 4px 14px rgba(0,0,0,0.08); margin-bottom:20px; }
+    .chip { background:#e7ebf5; padding:6px 12px; border-radius:20px; display:inline-block; margin:4px; font-size:14px; }
+    .chip button { border:none; background:transparent; margin-left:6px; cursor:pointer; }
+    .right-panel { background:#fff; padding:16px; border-radius:12px; box-shadow:0 4px 14px rgba(0,0,0,0.08); }
+    .footer-btns { display:flex; justify-content:flex-end; gap:12px; margin-top:20px; }
+  </style>
+</head>
+<body>
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar -->
+      <div class="col-md-2 sidebar p-0">
+        <h4>Clinix Sphere</h4>
+        <nav class="nav flex-column">
+            <a class="nav-link active" href="#" data-page="dashboard">
+                <i class="bi bi-house-door"></i> Dashboard
+            </a>
+            <a class="nav-link" href="#" data-page="patients">
+                <i class="bi bi-people"></i> Patients
+            </a>
+            <a class="nav-link" href="#" data-page="prescription">
+                <i class="bi bi-capsule"></i> New Prescription
+            </a>
+            <a class="nav-link" href="#" data-page="reports">
+                <i class="bi bi-bar-chart"></i> Reports
+            </a>
+            <a class="nav-link" href="#" data-page="settings">
+                <i class="bi bi-gear"></i> Settings
+            </a>
+            </nav>
+      </div>
+
+      <!-- Main Content -->
+      <div class="col-md-7 main">
+        <h3 id="pageTitle">New Prescription</h3>
+
+        <!-- Patient Information -->
+        <div class="card p-3">
+          <h5>Patient Information</h5>
+          <div class="row">
+            <div class="col-md-3"><strong>Name</strong><br>John Smith</div>
+            <div class="col-md-3"><strong>Age</strong><br>45 years</div>
+            <div class="col-md-3"><strong>Gender</strong><br>Male</div>
+            <div class="col-md-3"><strong>Patient ID</strong><br>P-2025-001</div>
+          </div>
+          <div class="mt-2 alert alert-light border"><strong>⚠ Allergies:</strong> Penicillin, Sulfa drugs</div>
+        </div>
+
+        <!-- Symptoms -->
+        <div class="card p-3">
+          <h5>Symptoms</h5>
+          <div class="d-flex gap-2 mb-2">
+            <input type="text" id="symptomInput" class="form-control" placeholder="Type or select symptom">
+            <button class="btn btn-primary" id="addSymptom">+ Add</button>
+          </div>
+          <div id="symptomList">
+            <span class="chip">Fever</span>
+            <span class="chip">Cough</span>
+          </div>
+        </div>
+
+        <!-- Medicines -->
+        <div class="card p-3">
+          <h5>Medicines</h5>
+          <div class="row g-2 mb-2">
+            <div class="col"><input type="text" id="medName" class="form-control" placeholder="Type medicine"></div>
+            <div class="col"><input type="text" id="strength" class="form-control" placeholder="500 mg"></div>
+            <div class="col"><input type="text" id="dosage" class="form-control" placeholder="1 tab 3x/day"></div>
+            <div class="col"><input type="text" id="duration" class="form-control" placeholder="5 days"></div>
+            <div class="col"><input type="text" id="notes" class="form-control" placeholder="After food"></div>
+            <div class="col-auto"><button class="btn btn-success" id="addMedicine">+</button></div>
+          </div>
+          <div id="medicineList">
+            <div class="chip">Paracetamol — 500 mg — 1 tab 3x/day — 5 days — After food</div>
+          </div>
+        </div>
+
+        <!-- Footer Buttons -->
+        <div class="footer-btns">
+          <button class="btn btn-secondary">Save Draft</button>
+          <button class="btn btn-info">Save & Print</button>
+          <button class="btn btn-primary">Send</button>
+        </div>
+      </div>
+
+      <!-- Right Panel -->
+      <div class="col-md-3 p-3">
+        <div class="right-panel mb-3">
+          <h6>Recent Prescriptions</h6>
+          <div class="border p-2 mb-2">
+            <small>Jan 15, 2025</small><br>Fever, Headache<br><button class="btn btn-sm btn-outline-primary mt-1">Reuse</button>
+          </div>
+          <div class="border p-2 mb-2">
+            <small>Jan 15, 2025</small><br>Fever, Headache<br><button class="btn btn-sm btn-outline-primary mt-1">Reuse</button>
+          </div>
+        </div>
+        <div class="right-panel">
+          <h6>Safety & Alerts</h6>
+          <div class="alert alert-light border"><strong>⚠ Allergies:</strong> Penicillin, Sulfa drugs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Pages content (you can adjust content for other pages as needed)
+  const pages = {
+    dashboard: `<div>Welcome to Dashboard!</div>`,
+    prescription: document.querySelector('.main').innerHTML, // current prescription HTML
+    patients: `<div>Patients page coming soon...</div>`,
+    reports: `<div>Reports page coming soon...</div>`,
+    settings: `<div>Settings page coming soon...</div>`
+  };
+
+  // Function to initialize Prescription page after switching
+  function initPrescriptionPage() {
+    // Symptoms handling
+    const symptomInput = document.getElementById('symptomInput');
+    const symptomList = document.getElementById('symptomList');
+    document.getElementById('addSymptom').addEventListener('click', () => {
+      const val = symptomInput.value.trim();
+      if(val){
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.innerText = val;
+        const btn = document.createElement('button');
+        btn.innerText = 'x';
+        btn.onclick = () => chip.remove();
+        chip.appendChild(btn);
+        symptomList.appendChild(chip);
+        symptomInput.value = '';
+      }
+    });
+
+    // Medicines handling
+    const medList = document.getElementById('medicineList');
+    document.getElementById('addMedicine').addEventListener('click', () => {
+      const medName = document.getElementById('medName').value;
+      const strength = document.getElementById('strength').value;
+      const dosage = document.getElementById('dosage').value;
+      const duration = document.getElementById('duration').value;
+      const notes = document.getElementById('notes').value;
+      if(medName){
+        const div = document.createElement('div');
+        div.className = 'chip';
+        div.innerText = `${medName} — ${strength} — ${dosage} — ${duration} — ${notes}`;
+        medList.appendChild(div);
+        document.getElementById('medName').value = '';
+        document.getElementById('strength').value = '';
+        document.getElementById('dosage').value = '';
+        document.getElementById('duration').value = '';
+        document.getElementById('notes').value = '';
+      }
+    });
+  }
+
+  // Navigation click handling
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+
+      const pageKey = link.getAttribute('data-page');
+      document.getElementById('pageTitle').innerText = link.innerText.replace(/^[^a-zA-Z]+/, '');
+      document.getElementById('pageContent').innerHTML = pages[pageKey] || '<div>Page not found</div>';
+
+      // Re-initialize prescription page if active
+      if(pageKey === 'prescription') initPrescriptionPage();
+    });
+  });
+
+  // Initialize Prescription page on first load
+  document.addEventListener('DOMContentLoaded', initPrescriptionPage);
+  // Helper function to create a chip element
+  function createChip(text) {
+    const chip = document.createElement('span');
+    chip.className = 'chip';
+    chip.innerText = text;
+    const btn = document.createElement('button');
+    btn.innerText = 'x';
+    btn.onclick = () => chip.remove();
+    chip.appendChild(btn);
+    return chip;
+  }
+
+  // Load draft from localStorage on page load
+  window.addEventListener('DOMContentLoaded', () => {
+    const draft = JSON.parse(localStorage.getItem('draftPrescription') || '{}');
+
+    // Symptoms
+    const symptomList = document.getElementById('symptomList');
+    if(draft.symptoms) {
+      symptomList.innerHTML = ''; // clear default chips
+      draft.symptoms.forEach(s => symptomList.appendChild(createChip(s)));
+    }
+
+    // Medicines
+    const medList = document.getElementById('medicineList');
+    if(draft.medicines) {
+      medList.innerHTML = ''; // clear default
+      draft.medicines.forEach(m => medList.appendChild(createChip(m)));
+    }
+  });
+
+  // Symptoms handling
+  const symptomInput = document.getElementById('symptomInput');
+  const symptomList = document.getElementById('symptomList');
+  document.getElementById('addSymptom').addEventListener('click', () => {
+    const val = symptomInput.value.trim();
+    if(val){
+      symptomList.appendChild(createChip(val));
+      symptomInput.value = '';
+    }
+  });
+
+  // Medicines handling
+  const medList = document.getElementById('medicineList');
+  document.getElementById('addMedicine').addEventListener('click', () => {
+    const medName = document.getElementById('medName').value;
+    const strength = document.getElementById('strength').value;
+    const dosage = document.getElementById('dosage').value;
+    const duration = document.getElementById('duration').value;
+    const notes = document.getElementById('notes').value;
+    if(medName){
+      medList.appendChild(createChip(`${medName} — ${strength} — ${dosage} — ${duration} — ${notes}`));
+      document.getElementById('medName').value = '';
+      document.getElementById('strength').value = '';
+      document.getElementById('dosage').value = '';
+      document.getElementById('duration').value = '';
+      document.getElementById('notes').value = '';
+    }
+  });
+
+  // Save Draft button
+  document.querySelector('.btn-secondary').addEventListener('click', () => {
+    const prescriptionData = {
+      patientInfo: {
+        name: "John Smith",
+        age: "45",
+        gender: "Male",
+        id: "P-2025-001",
+        allergies: "Penicillin, Sulfa drugs"
+      },
+      symptoms: Array.from(document.querySelectorAll('#symptomList .chip'))
+        .map(chip => chip.childNodes[0].nodeValue.trim() || chip.innerText.replace('x','').trim()),
+      medicines: Array.from(document.querySelectorAll('#medicineList .chip'))
+        .map(chip => chip.innerText)
+    };
+    localStorage.setItem('draftPrescription', JSON.stringify(prescriptionData));
+    alert('Draft saved successfully!');
+  });
+</script>
+
+</body>
+</html>
